@@ -1,145 +1,105 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Rigzora – PC Parts Store</title>
+<title>Rigzora – RAM, SSD & Graphics Cards</title>
 <style>
-:root{--bg:#0a0d14;--card:#121826;--line:#212b40;--tx:#e8eefc;--mut:#8b97b3;--neon:#00e5ff;--pink:#ff2bd6;--ok:#22c55e;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#07090f;--card:#0f1422;--line:#1f2a44;--tx:#e8eefc;--mu:#8b97b5;--ng:#00f0ff;--pk:#ff2bd6;--ok:#22e07a;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark}
 *{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-button,input,select{font:inherit;color:inherit}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:#0a0d14ee;backdrop-filter:blur(8px);border-bottom:1px solid var(--line);display:flex;gap:10px;align-items:center;padding:10px 14px;flex-wrap:wrap}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#0a0d14;z-index:6}
-.logo{font-weight:800;font-size:22px;letter-spacing:1px;color:var(--neon);text-shadow:0 0 12px #00e5ff88}.logo b{color:var(--pink);text-shadow:0 0 12px #ff2bd688}
-.search{flex:1;min-width:160px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 12px;outline:none}
-.search:focus{border-color:var(--neon)}
-.btn{background:linear-gradient(90deg,var(--neon),#5b8cff);color:#001018;border:0;border-radius:8px;padding:9px 14px;font-weight:700;cursor:pointer}
-.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--line)}
-.btn:disabled{opacity:.5}
-.banner{margin:14px;padding:22px;border-radius:14px;background:linear-gradient(120deg,#0b2a3a,#2a0b3a);border:1px solid var(--line)}
-.banner h1{margin:0 0 6px;font-size:24px}.banner p{margin:0;color:var(--mut)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:0 14px 6px}
-.chip{white-space:nowrap;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer;color:var(--mut)}
-.chip.on{border-color:var(--neon);color:var(--neon);box-shadow:0 0 10px #00e5ff33}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px;padding:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
-.card:hover{border-color:#00e5ff66}
-.img{height:120px;display:grid;place-items:center;font-size:52px;position:relative}
-.img svg{width:92%;height:100%}.img i{position:absolute;left:8px;top:8px;font:700 10px system-ui;background:#000a;padding:2px 7px;border-radius:99px;color:var(--neon);font-style:normal}
-.img em{position:absolute;right:8px;top:8px;font:700 10px system-ui;background:var(--pink);padding:2px 7px;border-radius:99px;font-style:normal;color:#fff}
-.info{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
-.nm{font-size:13px;line-height:1.3;min-height:34px}.br{color:var(--mut);font-size:11px}
-.rt{font-size:12px;color:#fbbf24}.rt span{color:var(--mut)}
-.pr{font-size:18px;font-weight:800}.pr s{font-size:12px;color:var(--mut);font-weight:400;margin-left:4px}
-.card .btn{margin-top:auto;width:100%}
-.ov{position:fixed;inset:0;background:#000b;z-index:20;display:none;justify-content:flex-end}
-.ov.show{display:flex}
-.panel{background:var(--bg);width:min(460px,100%);height:100%;overflow:auto;padding:16px;border-left:1px solid var(--line);padding-top:calc(16px + env(safe-area-inset-top,0px));padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
-.panel h2{margin:0 0 12px}.row{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
-.q{display:flex;align-items:center;gap:6px}.q button{width:26px;height:26px;border-radius:6px;border:1px solid var(--line);background:var(--card);cursor:pointer}
-.tot{display:flex;justify-content:space-between;padding:6px 0;color:var(--mut)}.tot.g{color:var(--tx);font-weight:800;font-size:18px}
-label{display:block;font-size:12px;color:var(--mut);margin:10px 0 4px}
-.in{width:100%;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px;outline:none}.in:focus{border-color:var(--neon)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.steps{display:flex;gap:6px;margin-bottom:14px}.steps div{flex:1;height:4px;border-radius:4px;background:var(--line)}.steps .d{background:var(--neon)}
-.pay{display:flex;gap:8px;margin:8px 0}.pay button{flex:1;padding:9px 4px;border-radius:8px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-size:13px}.pay button.on{border-color:var(--neon);color:var(--neon)}
-.err{color:#ff6b6b;font-size:12px;min-height:16px;margin-top:6px}
-.note{font-size:12px;color:var(--mut);background:var(--card);border:1px solid var(--line);border-radius:8px;padding:8px;margin-top:10px}
-.tick{width:96px;height:96px;margin:20px auto 10px;display:block}
-.tick circle{fill:none;stroke:var(--ok);stroke-width:5;stroke-dasharray:290;stroke-dashoffset:290;animation:d .7s forwards}
-.tick path{fill:none;stroke:var(--ok);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60;animation:d .5s .6s forwards}
-@keyframes d{to{stroke-dashoffset:0}}
-.ctr{text-align:center}
-footer{padding:24px 14px;color:var(--mut);text-align:center;font-size:12px;border-top:1px solid var(--line)}
-.trust{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:6px 14px;color:var(--mut);font-size:12px}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,Segoe UI,Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:#0a0e1a;border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:22px;letter-spacing:1px;color:var(--ng);text-shadow:0 0 12px var(--ng)}.logo b{color:var(--pk);text-shadow:0 0 12px var(--pk)}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px}
+.btn{background:var(--ng);color:#001418;font-weight:700;padding:10px 16px}.btn:disabled{opacity:.4}
+.ghost{background:none;color:var(--tx);border:1px solid var(--line);padding:9px 14px}
+.hero{padding:34px 18px 10px;text-align:center}.hero h1{margin:0 0 6px;font-size:clamp(24px,5vw,38px)}.hero p{margin:0;color:var(--mu)}
+.badge{display:inline-block;margin-top:12px;padding:6px 12px;border:1px solid var(--ok);color:var(--ok);border-radius:99px;font-size:13px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;padding:16px}
+.tabs button{background:var(--card);color:var(--tx);border:1px solid var(--line);padding:8px 14px}.tabs .on{border-color:var(--ng);color:var(--ng);box-shadow:0 0 10px #00f0ff55}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px;padding:0 18px 40px;max-width:1200px;margin:auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.card svg{width:100%;height:160px;background:#0b1020;display:block}
+.cb{padding:12px;display:flex;flex-direction:column;gap:6px;flex:1}.cb small{color:var(--pk);font-weight:700}.cb h3{margin:0;font-size:15px}.cb span{color:var(--mu);font-size:13px}
+.pr{margin-top:auto;display:flex;align-items:center;justify-content:space-between;padding-top:8px}.pr b{font-size:19px;color:var(--ng)}
+.ov{position:fixed;inset:0;background:#000b;display:none;z-index:10;justify-content:flex-end}.ov.show{display:flex}
+.panel{width:min(440px,100%);height:100%;background:#0a0e1a;border-left:1px solid var(--line);padding:18px;overflow:auto}
+.modal{margin:auto;width:min(480px,94%);max-height:92%;background:#0a0e1a;border:1px solid var(--line);border-radius:14px;padding:20px;overflow:auto}
+.row{display:flex;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.row div{flex:1;font-size:14px}
+.q button{background:var(--card);color:var(--tx);width:28px;height:28px}
+input{width:100%;padding:10px;margin:5px 0;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:8px;font:inherit}
+.pay{display:flex;gap:8px;margin:10px 0}.pay button{flex:1;background:var(--card);color:var(--tx);border:1px solid var(--line);padding:10px}.pay .on{border-color:var(--ng);color:var(--ng)}
+.err{color:#ff6b6b;font-size:13px;min-height:18px}.tot{display:flex;justify-content:space-between;font-size:18px;font-weight:700;padding:14px 0}
+.tick{width:84px;height:84px;border-radius:50%;background:var(--ok);margin:6px auto 14px;display:grid;place-items:center;box-shadow:0 0 30px #22e07a88;animation:pop .5s}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.c{text-align:center}.note{color:var(--mu);font-size:12px}
 </style></head><body>
-<header>
-<div class="logo">RIG<b>ZORA</b></div>
-<input class="search" id="q" placeholder="Search RAM, SSD, GPU, CPU…">
-<button class="btn ghost" id="acct" onclick="openAuth()">Sign in</button>
-<button class="btn" onclick="openCart()">🛒 Cart (<span id="cc">0</span>)</button>
-</header>
-<div class="banner"><h1>Build your dream rig with Rigzora</h1><p>Genuine PC parts · 100% secure online payment · Easy 7-day returns</p></div>
-<div class="trust"><span>🔒 UPI payments only (GPay, PhonePe, Paytm)</span><span>🚚 Free delivery above $25</span><span>↩️ 7-day return</span><span>✅ Brand warranty</span></div>
-<div class="chips" id="chips" style="margin-top:10px"></div>
-<div class="grid" id="grid"></div>
-<footer>© 2026 Rigzora. All prices in USD. Payments accepted via UPI only (Google Pay, PhonePe, Paytm, BHIM) — no Cash on Delivery.</footer>
+<header><div class="logo">RIG<b>ZORA</b></div><button class="ghost" id="cartBtn">🛒 Cart (<span id="cc">0</span>)</button></header>
+<div class="hero"><h1>CPU • RAM • SSD • RTX 40 &amp; 50 Series</h1><p>Premium PC parts, delivered to your door.</p><span class="badge">🔒 Online payment only — no Cash on Delivery</span></div>
+<div class="tabs" id="tabs"></div><div class="grid" id="grid"></div>
 
-<div class="ov" id="ov" onclick="if(event.target===this)closeOv()"><div class="panel" id="panel"></div></div>
+<div class="ov" id="cartOv"><div class="panel"><div class="row"><h2 style="margin:0;flex:1">Your cart</h2><button class="ghost" data-close>✕</button></div><div id="items"></div>
+<div class="tot"><span>Total</span><span id="tot">$0</span></div><button class="btn" style="width:100%" id="chk">Proceed to checkout</button></div></div>
 
-<script type="module">
-import {initializeApp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
-import {getAnalytics} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js";
-import {getAuth,createUserWithEmailAndPassword,signInWithEmailAndPassword,updateProfile,signOut} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
-import {getFirestore,doc,setDoc,addDoc,collection,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
-const firebaseConfig={apiKey:"AIzaSyDNB_0hxzuxgpPGCXXcFF4LuI2A5l8WqBE",authDomain:"rigzora-store.firebaseapp.com",projectId:"rigzora-store",storageBucket:"rigzora-store.firebasestorage.app",messagingSenderId:"789618312361",appId:"1:789618312361:web:4122495cb8cd800679d5b8",measurementId:"G-YZX0WTFZND"};
-const app=initializeApp(firebaseConfig);
-try{getAnalytics(app)}catch(e){}
-const auth=getAuth(app),db=getFirestore(app);
-window.FB={
-async signUpIn(name,email,pw,phone){var cr;
-try{cr=await createUserWithEmailAndPassword(auth,email,pw);await updateProfile(cr.user,{displayName:name})}
-catch(e){if(e.code=="auth/email-already-in-use")cr=await signInWithEmailAndPassword(auth,email,pw);else throw e}
-await setDoc(doc(db,"customers",cr.user.uid),{name:name,email:email,phone:phone},{merge:true});return cr.user.uid},
-saveAddr(uid,a){return setDoc(doc(db,"customers",uid),{address:a},{merge:true})},
-async order(o){o.created=serverTimestamp();return (await addDoc(collection(db,"orders"),o)).id},
-out(){return signOut(auth)}};
-</script>
+<div class="ov" id="chkOv"><div class="modal" id="modal"></div></div>
+
 <script>
-var D="RAM|Corsair|Vengeance LPX 16GB (2x8GB) DDR4 3200MHz|3499|4299|4.6|2814\nRAM|G.Skill|Trident Z5 RGB 32GB (2x16GB) DDR5 6000MHz|10999|13499|4.7|1203\nRAM|Kingston|FURY Beast 16GB DDR5 5600MHz|5299|6499|4.5|1766\nRAM|Crucial|8GB DDR4 3200MHz Desktop Memory|1799|2299|4.4|5120\nRAM|TeamGroup|T-Force Delta RGB 16GB DDR4 3600MHz|4199|5199|4.5|932\nStorage|Samsung|980 PRO 1TB NVMe PCIe 4.0 SSD|9499|12999|4.8|4410\nStorage|WD|Black SN850X 1TB NVMe Gen4 SSD|8999|11999|4.7|2380\nStorage|Crucial|P3 500GB NVMe PCIe 3.0 SSD|3299|4499|4.4|6021\nStorage|Kingston|NV2 1TB NVMe SSD|5499|6999|4.3|3340\nStorage|Seagate|Barracuda 2TB 7200RPM HDD|4899|5799|4.5|7250\nGPU|NVIDIA|GeForce RTX 4060 8GB GDDR6 Dual Fan|29999|34999|4.6|1520\nGPU|AMD|Radeon RX 7600 8GB GDDR6|24499|28999|4.4|880\nGPU|NVIDIA|GeForce RTX 4070 SUPER 12GB GDDR6X|59999|66999|4.8|640\nCPU|AMD|Ryzen 5 5600 6-Core 12-Thread (AM4)|9499|12499|4.7|3902\nCPU|AMD|Ryzen 7 7700X 8-Core 16-Thread (AM5)|29999|34999|4.7|710\nCPU|Intel|Core i5-13400F 10-Core Processor|16999|20999|4.5|2210\nCPU|Intel|Core i7-14700K 20-Core Unlocked|39999|44999|4.6|540\nMotherboard|ASUS|TUF Gaming B550-PLUS WiFi II (AM4)|10999|13999|4.5|1380\nMotherboard|MSI|MAG B760 TOMAHAWK WiFi DDR5|17499|20999|4.6|760\nMotherboard|Gigabyte|B650 AORUS ELITE AX (AM5)|15999|18999|4.5|690\nPSU|Corsair|CV650 650W 80+ Bronze|4799|5999|4.5|2980\nPSU|Cooler Master|MWE 750W 80+ Gold Fully Modular|7999|9999|4.6|1120\nCooling|Cooler Master|Hyper 212 Black Edition CPU Air Cooler|2999|3699|4.5|4100\nCooling|DeepCool|AK620 Dual-Tower CPU Cooler|4999|6299|4.7|1530\nCooling|NZXT|Kraken 240 AIO Liquid Cooler|11999|14999|4.5|480\nCabinet|NZXT|H5 Flow ATX Mid-Tower Case|7999|9499|4.7|910\nCabinet|Ant Esports|ICE-120 ARGB Mid-Tower Cabinet|3999|5499|4.2|2740\nPeripherals|Logitech|G102 Lightsync Gaming Mouse|1299|1995|4.5|18200\nPeripherals|Redragon|K552 Kumara Mechanical Keyboard|2799|3999|4.4|9810\nPeripherals|LG|24GN600 24\" 144Hz IPS Gaming Monitor|10999|14999|4.5|2030".split("\n").map(function(l,i){var p=l.split("|");return{id:i,c:p[0],b:p[1],n:p[2],p:U(+p[3]),m:U(+p[4]),r:p[5],v:+p[6]}});
-var ICON={RAM:"🧠",Storage:"💾",GPU:"🎮",CPU:"⚙️",Motherboard:"🔌",PSU:"🔋",Cooling:"❄️",Cabinet:"🖥️",Peripherals:"🖱️"};
-var HUE={RAM:190,Storage:260,GPU:320,CPU:20,Motherboard:140,PSU:50,Cooling:200,Cabinet:280,Peripherals:340};
-var B={RAM:'<rect x="8" y="22" width="104" height="30" rx="3" fill="@d"/><rect x="16" y="27" width="14" height="14" fill="@a" opacity=".5"/><rect x="36" y="27" width="14" height="14" fill="@a" opacity=".5"/><rect x="56" y="27" width="14" height="14" fill="@a" opacity=".5"/><rect x="76" y="27" width="14" height="14" fill="@a" opacity=".5"/><path d="M8 58h104" stroke-dasharray="3 2" stroke="#d4af37"/>',Storage:'<rect x="22" y="8" width="76" height="52" rx="6" fill="@d"/><rect x="30" y="16" width="60" height="18" rx="2" fill="@a" opacity=".35"/><path d="M40 64h40" stroke="#d4af37" stroke-width="5"/>',GPU:'<rect x="6" y="16" width="108" height="40" rx="5" fill="@d"/><circle cx="38" cy="36" r="15"/><circle cx="38" cy="36" r="4" fill="@a"/><circle cx="82" cy="36" r="15"/><circle cx="82" cy="36" r="4" fill="@a"/><path d="M6 62h60" stroke="#d4af37"/>',CPU:'<rect x="30" y="8" width="60" height="58" rx="4" fill="@d"/><rect x="42" y="20" width="36" height="34" fill="@a" opacity=".4"/><path d="M24 20h6M24 30h6M24 40h6M24 50h6M90 20h6M90 30h6M90 40h6M90 50h6" stroke="#d4af37"/>',Motherboard:'<rect x="14" y="4" width="92" height="66" rx="3" fill="@d"/><rect x="26" y="14" width="24" height="24" fill="@a" opacity=".4"/><path d="M64 12v30M72 12v30M80 12v30M88 12v30"/><rect x="26" y="50" width="68" height="6" fill="@a" opacity=".4"/>',PSU:'<rect x="18" y="12" width="84" height="48" rx="4" fill="@d"/><circle cx="46" cy="36" r="16"/><circle cx="46" cy="36" r="4" fill="@a"/><path d="M76 24h18M76 32h18M76 40h18M76 48h18"/>',Cooling:'<rect x="30" y="4" width="60" height="46" rx="3" fill="@d"/><path d="M36 4v46M44 4v46M52 4v46M60 4v46M68 4v46M76 4v46M84 4v46"/><rect x="26" y="50" width="68" height="10" rx="2" fill="@a" opacity=".5"/>',Cabinet:'<rect x="34" y="2" width="52" height="68" rx="4" fill="@d"/><rect x="40" y="8" width="40" height="38" rx="2" fill="@a" opacity=".25"/><circle cx="60" cy="27" r="12"/><circle cx="60" cy="58" r="6"/>',Peripherals:'<rect x="44" y="4" width="32" height="58" rx="16" fill="@d"/><path d="M60 4v24M44 28h32"/>'};
-function art(x){var h=HUE[x.c],a="hsl("+h+",90%,62%)",d="hsl("+h+",40%,20%)";return '<svg viewBox="0 0 120 80" fill="none" stroke="'+a+'" stroke-width="2">'+B[x.c].replace(/@a/g,a).replace(/@d/g,d)+'<text x="60" y="77" font-size="7" font-weight="700" text-anchor="middle" fill="'+a+'" stroke="none">'+x.b.toUpperCase()+'</text></svg>'}
-var cat="All",cart={},user=null,addr=null,step=0,method="upi",qs="";
-try{cart=JSON.parse(localStorage.getItem("rz_cart")||"{}");user=JSON.parse(localStorage.getItem("rz_user")||"null")}catch(e){}
-function $(i){return document.getElementById(i)}
-function U(n){return Math.round(n/85)-0.01}
-function inr(n){return "$"+n.toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
-function save(){try{localStorage.setItem("rz_cart",JSON.stringify(cart));localStorage.setItem("rz_user",JSON.stringify(user))}catch(e){}}
-function chips(){var cs=["All"].concat(Object.keys(ICON));$("chips").innerHTML=cs.map(function(c){return '<div class="chip'+(c==cat?' on':'')+'" onclick="cat=\''+c+'\';chips();grid()">'+c+'</div>'}).join("")}
-function grid(){var L=D.filter(function(x){return(cat=="All"||x.c==cat)&&(x.n+x.b+x.c).toLowerCase().indexOf(qs)>-1});
-$("grid").innerHTML=L.length?L.map(function(x){var off=Math.round((1-x.p/x.m)*100);return '<div class="card"><div class="img" style="background:linear-gradient(135deg,hsl('+HUE[x.c]+',60%,16%),hsl('+(HUE[x.c]+50)+',60%,8%))"><i>'+x.c+'</i><em>-'+off+'%</em>'+art(x)+'</div><div class="info"><div class="br">'+x.b+'</div><div class="nm">'+x.n+'</div><div class="rt">★ '+x.r+' <span>('+x.v.toLocaleString("en-IN")+')</span></div><div class="pr">'+inr(x.p)+'<s>'+inr(x.m)+'</s></div><button class="btn" onclick="add('+x.id+')">Add to cart</button></div></div>'}).join(""):'<p style="color:var(--mut)">No products found.</p>'}
-$("q").oninput=function(){qs=this.value.toLowerCase();grid()};
-function count(){var n=0;for(var k in cart)n+=cart[k];$("cc").textContent=n;$("acct").textContent=user?"Hi, "+user.name.split(" ")[0]:"Sign in"}
-function add(i){cart[i]=(cart[i]||0)+1;save();count();openCart()}
-function sub(){var s=0;for(var k in cart)s+=D[k].p*cart[k];return Math.round(s*100)/100}
-function ship(){return sub()>=25||sub()==0?0:2.99}
-function show(h){$("panel").innerHTML=h;$("ov").classList.add("show")}
-function closeOv(){$("ov").classList.remove("show")}
-function openCart(){step=0;var ks=Object.keys(cart);
-if(!ks.length)return show('<h2>Your cart</h2><p style="color:var(--mut)">Your cart is empty.</p><button class="btn" onclick="closeOv()">Continue shopping</button>');
-show('<h2>Your cart</h2>'+ks.map(function(k){var x=D[k];return '<div class="row"><div style="flex:1"><div class="nm">'+x.n+'</div><div class="br">'+inr(x.p)+'</div></div><div class="q"><button onclick="qty('+k+',-1)">−</button>'+cart[k]+'<button onclick="qty('+k+',1)">+</button></div></div>'}).join("")+
-'<div class="tot" style="margin-top:10px"><span>Subtotal</span><span>'+inr(sub())+'</span></div><div class="tot"><span>Delivery</span><span>'+(ship()?inr(ship()):"FREE")+'</span></div><div class="tot g"><span>Total</span><span>'+inr(sub()+ship())+'</span></div><button class="btn" style="width:100%;margin-top:10px" onclick="checkout()">Proceed to checkout</button><button class="btn ghost" style="width:100%;margin-top:8px" onclick="closeOv()">Continue shopping</button>')}
-function qty(k,d){cart[k]+=d;if(cart[k]<=0)delete cart[k];save();count();openCart()}
-function bar(n){return '<div class="steps">'+[0,1,2].map(function(i){return '<div class="'+(i<=n?'d':'')+'"></div>'}).join("")+'</div>'}
-function openAuth(){if(user){show('<h2>My account</h2><p>'+user.name+'<br><span class="br">'+user.email+' · '+user.phone+'</span></p><button class="btn ghost" onclick="user=null;addr=null;window.FB&&FB.out();save();count();closeOv()">Sign out</button>')}else{step=0;auth(false)}}
-function auth(co){show((co?bar(0):'')+'<h2>Sign in / Sign up</h2><label>Full name</label><input class="in" id="a1"><label>Email</label><input class="in" id="a2" type="email"><label>Mobile number</label><input class="in" id="a3" type="tel" maxlength="10"><label>Password (min 6)</label><input class="in" id="a4" type="password"><div class="err" id="er"></div><button class="btn" style="width:100%" onclick="doAuth('+co+')">Continue</button>')}
-async function doAuth(co){var n=$("a1").value.trim(),e=$("a2").value.trim(),p=$("a3").value.trim(),w=$("a4").value;
-if(n.length<2)return $("er").textContent="Enter your name.";if(!/^\S+@\S+\.\S+$/.test(e))return $("er").textContent="Enter a valid email.";if(!/^[6-9]\d{9}$/.test(p))return $("er").textContent="Enter a valid 10-digit mobile number.";if(w.length<6)return $("er").textContent="Password must be 6+ characters.";
-var b=$("a4").parentNode.querySelector(".btn");if(b){b.disabled=true;b.textContent="Please wait…"}
-try{var uid=window.FB?await FB.signUpIn(n,e,w,p):null;user={name:n,email:e,phone:p,uid:uid}}
-catch(x){if(b){b.disabled=false;b.textContent="Continue"}var c=x&&x.code||"";return $("er").textContent=(c=="auth/wrong-password"||c=="auth/invalid-credential")?"Wrong password for this email.":(c=="auth/weak-password"?"Choose a stronger password.":"Could not sign in. Check your connection and Firebase setup.")}
-save();count();co?address():closeOv()}
-function checkout(){if(!user)auth(true);else address()}
-function address(){var a=addr||{};show(bar(1)+'<h2>Delivery address</h2><label>Full name</label><input class="in" id="d1" value="'+(a.n||user.name)+'"><label>Address (house no., street, area)</label><input class="in" id="d2" value="'+(a.a||"")+'"><div class="two"><div><label>City</label><input class="in" id="d3" value="'+(a.c||"")+'"></div><div><label>PIN code</label><input class="in" id="d4" maxlength="6" value="'+(a.z||"")+'"></div></div><label>State</label><input class="in" id="d5" value="'+(a.s||"")+'"><div class="err" id="er"></div><button class="btn" style="width:100%" onclick="doAddr()">Deliver to this address</button>')}
-function doAddr(){var a={n:$("d1").value.trim(),a:$("d2").value.trim(),c:$("d3").value.trim(),z:$("d4").value.trim(),s:$("d5").value.trim()};
-if(!a.n||a.a.length<5||!a.c||!a.s)return $("er").textContent="Please fill in all address fields.";if(!/^\d{6}$/.test(a.z))return $("er").textContent="Enter a valid 6-digit PIN code.";addr=a;if(window.FB&&user.uid)FB.saveAddr(user.uid,a).catch(function(){});payment()}
-var MERCHANT_UPI="yourshop@upi",MERCHANT_NAME="Rigzora",app="gpay",oid=null;
-var APPS={gpay:["Google Pay","tez://upi/pay","🟦"],phonepe:["PhonePe","phonepe://pay","🟪"],paytm:["Paytm","paytmmp://pay","🔷"],any:["Any UPI app","upi://pay","📲"]};
-function rup(t){return Math.round(t*85)}
-function rs(t){return "₹"+rup(t).toLocaleString("en-IN")}
-function upiLink(a,t){return APPS[a][1]+"?pa="+encodeURIComponent(MERCHANT_UPI)+"&pn="+encodeURIComponent(MERCHANT_NAME)+"&am="+rup(t)+".00&cu=INR&tn="+encodeURIComponent("Rigzora order "+oid)}
-function payment(){var t=sub()+ship();oid=oid||"RZ"+Date.now().toString().slice(-8);
-show(bar(2)+'<h2>Pay with UPI</h2><div class="tot g"><span>Amount to pay</span><span>'+rs(t)+'</span></div><div class="br">≈ '+inr(t)+' · UPI payments are made in Indian rupees. Cash on Delivery is not available.</div><label>Choose your UPI app</label><div class="two">'+Object.keys(APPS).map(function(k){return '<button class="btn ghost" style="padding:14px 6px" onclick="payWith(\''+k+'\')">'+APPS[k][2]+' '+APPS[k][0]+'</button>'}).join("")+'</div><div class="note">Tap an app to open it with the amount filled in. On a computer? Pay to UPI ID <b>'+MERCHANT_UPI+'</b> from your phone, then continue below.</div><button class="btn ghost" style="width:100%;margin-top:10px" onclick="utr()">I already paid / paying manually</button>')}
-function payWith(a){app=a;location.href=upiLink(a,sub()+ship());setTimeout(utr,900)}
-function utr(){var t=sub()+ship();show(bar(2)+'<h2>Confirm your payment</h2><p>Pay <b>'+rs(t)+'</b> to <b>'+MERCHANT_UPI+'</b> in '+APPS[app][0]+', then enter the 12-digit UPI reference (UTR) shown in the app.</p><label>UPI reference / UTR number</label><input class="in" id="p1" inputmode="numeric" maxlength="12" placeholder="12-digit number"><div class="err" id="er"></div><button class="btn" id="pb" style="width:100%" onclick="pay()">Confirm payment</button><button class="btn ghost" style="width:100%;margin-top:8px" onclick="payment()">Choose another app</button>')}
-function pay(){var v=$("p1").value.trim();
-if(!/^\d{12}$/.test(v))return $("er").textContent="Enter the 12-digit UPI reference number.";
-$("pb").disabled=true;$("pb").textContent="Verifying payment…";
-setTimeout(function(){var id=oid,t=sub()+ship(),n=0;for(var k in cart)n+=cart[k];
-var it=[];for(var k in cart)it.push({id:+k,name:D[k].n,qty:cart[k],price:D[k].p});
-if(window.FB&&user.uid)FB.order({uid:user.uid,orderId:id,items:it,total:t,amountINR:rup(t),address:addr,method:"upi",upiApp:app,utr:v,status:"awaiting_verification"}).catch(function(){});
-cart={};oid=null;save();count();
-show('<div class="ctr"><svg class="tick" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46"/><path d="M28 52l16 16 29-34"/></svg><h2>Order placed!</h2><p>Your UPI payment is being confirmed.</p></div><div class="note"><div class="tot"><span>Order ID</span><span>'+id+'</span></div><div class="tot"><span>Items</span><span>'+n+'</span></div><div class="tot"><span>Paid via UPI</span><span>'+rs(t)+'</span></div><div class="tot"><span>UTR</span><span>'+v+'</span></div><div class="tot"><span>Deliver to</span><span style="text-align:right">'+addr.n+', '+addr.c+' – '+addr.z+'</span></div><div class="tot"><span>Estimated delivery</span><span>3–5 days</span></div></div><button class="btn" style="width:100%;margin-top:14px" onclick="closeOv()">Continue shopping</button>')},1800)}
-chips();grid();count();
+const P=[
+["RAM","Corsair Vengeance 16GB DDR4-3200",44,"DDR4 • 2×8GB kit • CL16"],
+["RAM","Kingston Fury Beast 16GB DDR5-5600",62,"DDR5 • 2×8GB kit • CL36"],
+["RAM","G.Skill Trident Z5 RGB 32GB DDR5-6000",109,"DDR5 • 2×16GB • RGB"],
+["SSD","WD Blue SN580 500GB NVMe",44,"PCIe 4.0 • 4000 MB/s"],
+["SSD","Samsung 980 Pro 1TB NVMe",79,"PCIe 4.0 • 7000 MB/s"],
+["SSD","Crucial P3 Plus 2TB NVMe",129,"PCIe 4.0 • 5000 MB/s"],
+["RTX 40 Series","GeForce RTX 4060 8GB",329,"Ada Lovelace • DLSS 3"],
+["RTX 40 Series","GeForce RTX 4070 Super 12GB",629,"Ada Lovelace • DLSS 3"],
+["RTX 40 Series","GeForce RTX 4080 Super 16GB",1049,"Ada Lovelace • DLSS 3"],
+["RTX 40 Series","GeForce RTX 4090 24GB",1899,"Ada Lovelace • Flagship"],
+["RTX 50 Series","GeForce RTX 5070 12GB",599,"Blackwell • DLSS 4"],
+["RTX 50 Series","GeForce RTX 5080 16GB",1099,"Blackwell • DLSS 4"],
+["RTX 50 Series","GeForce RTX 5090 32GB",1999,"Blackwell • DLSS 4 • Flagship"],
+["Processors","Intel Core i3-14100",134,"4 cores / 8 threads • LGA1700"],
+["Processors","Intel Core i5-14600K",299,"14 cores / 20 threads • LGA1700"],
+["Processors","Intel Core i7-14700K",389,"20 cores / 28 threads • LGA1700"],
+["Processors","Intel Core i9-14900K",549,"24 cores / 32 threads • LGA1700"],
+["Processors","AMD Ryzen 5 7600X",199,"6 cores / 12 threads • AM5"],
+["Processors","AMD Ryzen 7 7800X3D",399,"8 cores / 16 threads • 3D V-Cache • AM5"],
+["Processors","AMD Ryzen 9 7950X",549,"16 cores / 32 threads • AM5"]
+].map((p,i)=>({id:i,cat:p[0],name:p[1],price:p[2],spec:p[3]}));
+const cats=["All","Processors","RAM","SSD","RTX 40 Series","RTX 50 Series"];let cat="All",cart={};
+try{cart=JSON.parse(localStorage.getItem("rz_cart")||"{}")}catch(e){}
+const $=id=>document.getElementById(id),m=n=>"$"+n.toLocaleString();
+function art(p){const a=p.cat.includes("50")?"#ff2bd6":"#00f0ff";let s=`<svg viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="${p.name}">`;
+if(p.cat=="RAM"){s+=`<rect x="25" y="55" width="190" height="50" rx="4" fill="#12192e" stroke="${a}"/><rect x="25" y="55" width="190" height="9" fill="${a}" opacity=".7"/>`;for(let i=0;i<6;i++)s+=`<rect x="${42+i*28}" y="74" width="20" height="18" rx="2" fill="#222c4a" stroke="${a}" stroke-width=".7"/>`;for(let i=0;i<20;i++)s+=`<rect x="${32+i*9}" y="105" width="5" height="10" fill="#d4b24c"/>`}
+else if(p.cat=="SSD"){s+=`<rect x="30" y="50" width="180" height="62" rx="5" fill="#12192e" stroke="${a}"/><rect x="45" y="62" width="40" height="38" rx="3" fill="#222c4a" stroke="${a}"/><rect x="95" y="62" width="40" height="38" rx="3" fill="#222c4a" stroke="${a}"/><rect x="145" y="62" width="50" height="38" rx="3" fill="#1b2442"/><rect x="195" y="62" width="15" height="38" fill="#d4b24c"/><text x="170" y="86" fill="${a}" font-size="11" font-family="monospace" text-anchor="middle">NVMe</text>`}
+else if(p.cat=="Processors"){const b=p.name.includes("AMD")?"#ff7a1a":"#3ba4ff";s+=`<rect x="75" y="30" width="90" height="100" rx="8" fill="#12192e" stroke="${b}" stroke-width="2"/>`;for(let i=0;i<8;i++)s+=`<line x1="${85+i*10}" y1="30" x2="${85+i*10}" y2="22" stroke="#d4b24c" stroke-width="2"/><line x1="${85+i*10}" y1="130" x2="${85+i*10}" y2="138" stroke="#d4b24c" stroke-width="2"/>`;s+=`<rect x="88" y="52" width="64" height="56" rx="4" fill="#222c4a" stroke="${b}"/><text x="120" y="76" fill="${b}" font-size="11" font-weight="700" font-family="monospace" text-anchor="middle">${p.name.includes("AMD")?"RYZEN":"INTEL"}</text><text x="120" y="94" fill="#e8eefc" font-size="12" font-family="monospace" text-anchor="middle">${p.name.match(/(Ryzen \d|i\d)/)[0].replace("Ryzen ","")}</text>`}
+else{s+=`<rect x="20" y="40" width="200" height="78" rx="8" fill="#12192e" stroke="${a}" stroke-width="1.5"/><rect x="20" y="118" width="200" height="8" fill="#222c4a"/>`;for(let i=0;i<3;i++){const x=65+i*55;s+=`<circle cx="${x}" cy="79" r="23" fill="#0b1020" stroke="${a}"/><g stroke="${a}" stroke-width="2.5">`;for(let k=0;k<6;k++){const t=k*Math.PI/3;s+=`<line x1="${x}" y1="79" x2="${(x+19*Math.cos(t)).toFixed(1)}" y2="${(79+19*Math.sin(t)).toFixed(1)}"/>`}s+=`</g><circle cx="${x}" cy="79" r="4" fill="${a}"/>`}s+=`<text x="212" y="132" fill="${a}" font-size="9" font-family="monospace" text-anchor="end">${p.name.match(/RTX \d+/)[0]}</text>`}
+return s+"</svg>"}
+function save(){try{localStorage.setItem("rz_cart",JSON.stringify(cart))}catch(e){}}
+function tabs(){$("tabs").innerHTML=cats.map(c=>`<button class="${c==cat?"on":""}" data-c="${c}">${c}</button>`).join("")}
+function grid(){$("grid").innerHTML=P.filter(p=>cat=="All"||p.cat==cat).map(p=>`<div class="card">${art(p)}<div class="cb"><small>${p.cat}</small><h3>${p.name}</h3><span>${p.spec}</span><div class="pr"><b>${m(p.price)}</b><button class="btn" data-a="${p.id}">Add</button></div></div></div>`).join("")}
+function total(){return Object.entries(cart).reduce((s,[i,q])=>s+P[i].price*q,0)}
+function paint(){const k=Object.keys(cart);$("cc").textContent=k.reduce((s,i)=>s+cart[i],0);$("tot").textContent=m(total());
+$("items").innerHTML=k.length?k.map(i=>`<div class="row"><div>${P[i].name}<br><span class="note">${m(P[i].price)}</span></div><div class="q"><button data-q="${i}" data-d="-1">−</button> ${cart[i]} <button data-q="${i}" data-d="1">+</button></div></div>`).join(""):'<p class="note">Your cart is empty.</p>';$("chk").disabled=!k.length;save()}
+document.addEventListener("click",e=>{const t=e.target;
+if(t.dataset.c){cat=t.dataset.c;tabs();grid()}
+if(t.dataset.a){cart[t.dataset.a]=(cart[t.dataset.a]||0)+1;paint();$("cartOv").classList.add("show")}
+if(t.dataset.q){const i=t.dataset.q;cart[i]+=+t.dataset.d;if(cart[i]<1)delete cart[i];paint()}
+if(t.id=="cartBtn")$("cartOv").classList.add("show");
+if(t.hasAttribute("data-close")||t==$("cartOv"))$("cartOv").classList.remove("show");
+if(t==$("chkOv"))t.classList.remove("show");
+if(t.id=="chk"){$("cartOv").classList.remove("show");step1()}
+if(t.dataset.pay){pm=t.dataset.pay;payUI()}});
+let pm="upi",info={};
+function step1(){$("chkOv").classList.add("show");$("modal").innerHTML=`<h2 style="margin-top:0">Delivery details</h2><input id="n" placeholder="Full name" value="${info.n||""}"><input id="em" placeholder="Email" type="email" value="${info.em||""}"><input id="ph" placeholder="Phone" type="tel" value="${info.ph||""}"><input id="ad" placeholder="Full address" value="${info.ad||""}"><input id="pin" placeholder="PIN / ZIP code" value="${info.pin||""}"><div class="err" id="e"></div><button class="btn" style="width:100%" id="next">Continue to payment</button>`;
+$("next").onclick=()=>{info={n:$("n").value.trim(),em:$("em").value.trim(),ph:$("ph").value.trim(),ad:$("ad").value.trim(),pin:$("pin").value.trim()};
+if(!info.n||!/^\S+@\S+\.\S+$/.test(info.em)||info.ph.replace(/\D/g,"").length<10||info.ad.length<8||info.pin.length<5)return $("e").textContent="Please fill every field correctly.";step2()}}
+function step2(){$("modal").innerHTML=`<h2 style="margin-top:0">Pay online</h2><p class="note">Only online payment is accepted. Cash on Delivery and bank transfer are not available.</p><div class="pay"><button data-pay="upi">UPI</button><button data-pay="card">Card</button></div><div id="pf"></div><div class="err" id="e"></div><div class="tot"><span>To pay</span><span>${m(total())}</span></div><button class="btn" style="width:100%" id="go">Pay ${m(total())}</button><button class="ghost" style="width:100%;margin-top:8px" id="back">Back</button>`;payUI();$("back").onclick=step1;$("go").onclick=pay}
+function payUI(){document.querySelectorAll(".pay button").forEach(b=>b.classList.toggle("on",b.dataset.pay==pm));
+$("pf").innerHTML=pm=="upi"?'<input id="vpa" placeholder="UPI ID (e.g. name@okbank)">':'<input id="cn" placeholder="Card number" inputmode="numeric" maxlength="19"><input id="cx" placeholder="MM/YY" maxlength="5"><input id="cv" placeholder="CVV" type="password" maxlength="4">'}
+function pay(){let ok;if(pm=="upi")ok=/^[\w.\-]{2,}@[a-z]{2,}$/i.test($("vpa").value.trim());else ok=$("cn").value.replace(/\s/g,"").length>=15&&/^(0[1-9]|1[0-2])\/\d\d$/.test($("cx").value)&&/^\d{3,4}$/.test($("cv").value);
+if(!ok)return $("e").textContent=pm=="upi"?"Enter a valid UPI ID.":"Check your card details.";
+$("go").disabled=true;$("go").textContent="Processing payment…";setTimeout(done,1400)}
+function done(){const id="RZ"+Date.now().toString().slice(-8),amt=total();cart={};paint();
+$("modal").innerHTML=`<div class="c"><div class="tick"><svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#04210f" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></svg></div><h2 style="margin:0">Order Confirmed!</h2><p>Thank you, ${esc(info.n)}! Your payment of <b>${m(amt)}</b> was received.</p><p class="note">Order ID: <b>${id}</b><br>Paid via ${pm.toUpperCase()}<br>Delivering to: ${esc(info.ad)}, ${esc(info.pin)}<br>A confirmation has been sent to ${esc(info.em)}</p><button class="btn" id="fin">Continue shopping</button></div>`;$("fin").onclick=()=>$("chkOv").classList.remove("show")}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+tabs();grid();paint();
 </script></body></html>
